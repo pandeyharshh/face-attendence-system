@@ -1,0 +1,14 @@
+{
+  "name": "face-recognition-attendance-launcher",
+  "version": "1.0.0",
+  "description": "One-click launcher for Face Recognition Attendance System",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "Antigravity",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^28.0.0"
+  }
+}

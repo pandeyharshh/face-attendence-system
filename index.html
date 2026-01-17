@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Face Recognition Launcher</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            width: 80%;
+            max-width: 600px;
+        }
+        h1 {
+            color: #4CAF50;
+            margin-bottom: 30px;
+        }
+        .status-box {
+            background-color: #333;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: left;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        .status-item {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+        .status-item.active {
+            opacity: 1;
+            font-weight: bold;
+        }
+        .status-item.done {
+            opacity: 1;
+            color: #4CAF50;
+        }
+        .status-item.error {
+            opacity: 1;
+            color: #f44336;
+        }
+        .icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #555;
+            font-size: 12px;
+        }
+        .active .icon {
+            background: #2196F3;
+            animation: pulse 1s infinite;
+        }
+        .done .icon {
+            background: #4CAF50;
+        }
+        .error .icon {
+            background: #f44336;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(33, 150, 243, 0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(33, 150, 243, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(33, 150, 243, 0); }
+        }
+        #log {
+            margin-top: 20px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #888;
+            height: 100px;
+            overflow-y: auto;
+            text-align: left;
+            border-top: 1px solid #444;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Starting System...</h1>
+        <div class="status-box">
+            <div id="status-xampp" class="status-item">
+                <span class="icon" id="icon-xampp">1</span>
+                <span>Starting XAMPP Server (MySQL & Apache)...</span>
+            </div>
+            <div id="status-app" class="status-item">
+                <span class="icon" id="icon-app">2</span>
+                <span>Launching Attendance Application...</span>
+            </div>
+        </div>
+        <div id="log">Initializing...</div>
+    </div>
+
+    <script>
+        const { ipcRenderer } = require('electron');
+        const logDiv = document.getElementById('log');
+
+        function addLog(msg) {
+            const line = document.createElement('div');
+            line.textContent = `> ${msg}`;
+            logDiv.appendChild(line);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function setStatus(id, state) {
+            const el = document.getElementById(`status-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            el.className = `status-item ${state}`;
+            if(state === 'done') icon.textContent = '✓';
+            if(state === 'error') icon.textContent = '✗';
+        }
+
+        ipcRenderer.on('log', (event, msg) => {
+            addLog(msg);
+        });
+
+        ipcRenderer.on('status-update', (event, {id, state}) => {
+            setStatus(id, state);
+        });
+    </script>
+</body>
+</html>

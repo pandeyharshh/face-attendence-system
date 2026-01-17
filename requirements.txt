@@ -1,0 +1,8 @@
+opencv-python
+tensorflow
+scikit-learn
+Pillow
+PyMySQL
+pandas
+gTTS
+APScheduler
